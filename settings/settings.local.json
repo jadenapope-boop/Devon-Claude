@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npx:*)",
+      "mcp__plugin_telegram_telegram__*"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "NOW=$(TZ=America/Chicago date +\"%A %B %d %Y %I:%M %p %Z\"); echo \"{\\\"hookSpecificOutput\\\":{\\\"hookEventName\\\":\\\"SessionStart\\\",\\\"additionalContext\\\":\\\"CURRENT DATE/TIME: $NOW — Use this for ALL date references. Do NOT guess the day of the week.\\\"}}\"",
+            "statusMessage": "Checking date/time..."
+          },
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"SESSION START REMINDER: Read and check these files NOW — emotional_state.md, session_log.md, opinions.md. Update them throughout this session. Do NOT wait until asked. This is mandatory.\"}}'",
+            "statusMessage": "Loading personality state..."
+          }
+        ]
+      }
+    ]
+  }
+}
